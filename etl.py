@@ -69,16 +69,43 @@ with open("mensagens.csv", "r", encoding="utf-8") as f:
     for linha in reader:
         print(linha)
 
-from tabulate import tabulate
+
 import csv
 
-# Abrir e ler o arquivo CSV
+# Extração
+usuarios = [
+    {"Nome": "Douglas", "Conta": "123", "Cartao": "456"},
+    {"Nome": "Maria", "Conta": "789", "Cartao": "012"},
+    {"Nome": "João", "Conta": "345", "Cartao": "678"},
+    {"Nome": "Ana", "Conta": "901", "Cartao": "234"}
+]
+
+# Transformação
+mensagens = []
+for usuario in usuarios:
+    mensagem = f"Olá {usuario['Nome']}, sua conta {usuario['Conta']} está vinculada ao cartão {usuario['Cartao']}."
+    print(mensagem)
+    mensagens.append({
+        "Nome": usuario["Nome"],
+        "Conta": usuario["Conta"],
+        "Cartao": usuario["Cartao"],
+        "Mensagem": mensagem
+    })
+
+# Carregamento: salvar em CSV
+with open("mensagens.csv", "w", encoding="utf-8", newline="") as f:
+    campos = ["Nome", "Conta", "Cartao", "Mensagem"]
+    writer = csv.DictWriter(f, fieldnames=campos)
+    writer.writeheader()
+    writer.writerows(mensagens)
+
+print("\nMensagens salvas em mensagens.csv (sem pandas)")
+
+# Leitura simples do CSV
 with open("mensagens.csv", "r", encoding="utf-8") as f:
     reader = csv.DictReader(f)
-    dados = list(reader)
-
-print("\nTabela organizada:\n")
-print(tabulate(dados, headers="keys", tablefmt="grid"))
-
+    print("\nConteúdo do mensagens.csv:\n")
+    for linha in reader:
+        print(linha)
 
 
