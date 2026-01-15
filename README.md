@@ -1,6 +1,6 @@
 # Desafio ETL em Python
 
-Este projeto implementa um fluxo simples de **ETL (Extração, Transformação e Carregamento)** usando Python.  
+Este projeto implementa um fluxo simples de **ETL (Extração, Transformação e Carregamento)** usando apenas Python e a biblioteca padrão `csv`.  
 O objetivo é demonstrar como dados podem ser extraídos, transformados em mensagens personalizadas e carregados em um arquivo CSV.
 
 ## 📂 Estrutura do projeto
